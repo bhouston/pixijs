@@ -1,5 +1,6 @@
 import type { PointData } from './PointData';
 import type { PointLike } from './PointLike';
+import type { float64 } from '@rattlescript/core';
 
 // eslint-disable-next-line max-len
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type, requireExport/require-export-jsdoc, requireMemberAPI/require-member-api-doc
@@ -73,9 +74,9 @@ export interface Observer<T>
 export class ObservablePoint implements PointLike
 {
     /** @ignore */
-    public _x: number;
+    public _x: float64;
     /** @ignore */
-    public _y: number;
+    public _y: float64;
 
     /** This object used to call the `onUpdate` callback when the point changes. */
     private readonly _observer: Observer<ObservablePoint>;
@@ -86,7 +87,7 @@ export class ObservablePoint implements PointLike
      * @param {number} [x=0] - position of the point on the x axis
      * @param {number} [y=0] - position of the point on the y axis
      */
-    constructor(observer: Observer<ObservablePoint>, x?: number, y?: number)
+    constructor(observer: Observer<ObservablePoint>, x?: float64, y?: float64)
     {
         this._x = x || 0;
         this._y = y || 0;
@@ -257,8 +258,9 @@ export class ObservablePoint implements PointLike
      * const width = rightPoint.x - leftPoint.x;
      * ```
      * @default 0
+     * @ensures Object.is(result, this._x)
      */
-    get x(): number
+    get x(): float64
     {
         return this._x;
     }
@@ -285,8 +287,9 @@ export class ObservablePoint implements PointLike
      * const height = bottomPoint.y - topPoint.y;
      * ```
      * @default 0
+     * @ensures Object.is(result, this._y)
      */
-    get y(): number
+    get y(): float64
     {
         return this._y;
     }

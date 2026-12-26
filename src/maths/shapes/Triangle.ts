@@ -3,6 +3,7 @@ import { Rectangle } from './Rectangle';
 
 import type { SHAPE_PRIMITIVE } from '../misc/const';
 import type { ShapePrimitive } from './ShapePrimitive';
+import type { float64 } from '@rattlescript/core';
 
 /**
  * A class to define a shape of a triangle via user defined coordinates.
@@ -57,7 +58,7 @@ export class Triangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public x: number;
+    public x: float64;
 
     /**
      * The Y coordinate of the first point of the triangle.
@@ -69,7 +70,7 @@ export class Triangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public y: number;
+    public y: float64;
 
     /**
      * The X coordinate of the second point of the triangle.
@@ -81,7 +82,7 @@ export class Triangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public x2: number;
+    public x2: float64;
 
     /**
      * The Y coordinate of the second point of the triangle.
@@ -93,7 +94,7 @@ export class Triangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public y2: number;
+    public y2: float64;
 
     /**
      * The X coordinate of the third point of the triangle.
@@ -106,7 +107,7 @@ export class Triangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public x3: number;
+    public x3: float64;
 
     /**
      * The Y coordinate of the third point of the triangle.
@@ -119,7 +120,7 @@ export class Triangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public y3: number;
+    public y3: float64;
 
     /**
      * @param x - The X coord of the first point.
@@ -129,7 +130,7 @@ export class Triangle implements ShapePrimitive
      * @param x3 - The X coord of the third point.
      * @param y3 - The Y coord of the third point.
      */
-    constructor(x = 0, y = 0, x2 = 0, y2 = 0, x3 = 0, y3 = 0)
+    constructor(x: float64 = 0, y: float64 = 0, x2: float64 = 0, y2: float64 = 0, x3: float64 = 0, y3: float64 = 0)
     {
         this.x = x;
         this.y = y;
@@ -259,6 +260,8 @@ export class Triangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Triangle.copyTo} For copying to another triangle
      * @see {@link Triangle.clone} For creating new triangle copy
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.x, old(triangle.x)) && Object.is(this.y, old(triangle.y)) && Object.is(this.x2, old(triangle.x2)) && Object.is(this.y2, old(triangle.y2)) && Object.is(this.x3, old(triangle.x3)) && Object.is(this.y3, old(triangle.y3))
      */
     public copyFrom(triangle: Triangle): this
     {
@@ -295,6 +298,9 @@ export class Triangle implements ShapePrimitive
      * @returns Returns given parameter
      * @see {@link Triangle.copyFrom} For copying from another triangle
      * @see {@link Triangle.clone} For creating new triangle copy
+     * @ensures target: result === triangle
+     * @ensures copied: Object.is(triangle.x, old(this.x)) && Object.is(triangle.y, old(this.y)) && Object.is(triangle.x2, old(this.x2)) && Object.is(triangle.y2, old(this.y2)) && Object.is(triangle.x3, old(this.x3)) && Object.is(triangle.y3, old(this.y3))
+     * @ensures kept: Object.is(this.x, old(this.x)) && Object.is(this.y, old(this.y)) && Object.is(this.x2, old(this.x2)) && Object.is(this.y2, old(this.y2)) && Object.is(this.x3, old(this.x3)) && Object.is(this.y3, old(this.y3))
      */
     public copyTo(triangle: Triangle): Triangle
     {

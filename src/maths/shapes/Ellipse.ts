@@ -1,6 +1,7 @@
 import { Rectangle } from './Rectangle';
 
 import type { ShapePrimitive } from './ShapePrimitive';
+import type { float64 } from '@rattlescript/core';
 
 /**
  * The Ellipse object is used to help draw graphics and can also be used to specify a hit area for containers.
@@ -39,7 +40,7 @@ export class Ellipse implements ShapePrimitive
      * ```
      * @default 0
      */
-    public x: number;
+    public x: float64;
 
     /**
      * The Y coordinate of the center of this ellipse
@@ -51,7 +52,7 @@ export class Ellipse implements ShapePrimitive
      * ```
      * @default 0
      */
-    public y: number;
+    public y: float64;
 
     /**
      * The half width of this ellipse
@@ -63,7 +64,7 @@ export class Ellipse implements ShapePrimitive
      * ```
      * @default 0
      */
-    public halfWidth: number;
+    public halfWidth: float64;
 
     /**
      * The half height of this ellipse
@@ -75,7 +76,7 @@ export class Ellipse implements ShapePrimitive
      * ```
      * @default 0
      */
-    public halfHeight: number;
+    public halfHeight: float64;
 
     /**
      * The type of the object, mainly used to avoid `instanceof` checks
@@ -102,7 +103,7 @@ export class Ellipse implements ShapePrimitive
      * @param halfWidth - The half width of this ellipse
      * @param halfHeight - The half height of this ellipse
      */
-    constructor(x = 0, y = 0, halfWidth = 0, halfHeight = 0)
+    constructor(x: float64 = 0, y: float64 = 0, halfWidth: float64 = 0, halfHeight: float64 = 0)
     {
         this.x = x;
         this.y = y;
@@ -154,8 +155,10 @@ export class Ellipse implements ShapePrimitive
      * @returns Whether the x/y coords are within this ellipse
      * @see {@link Ellipse.strokeContains} For checking stroke intersection
      * @see {@link Ellipse.getBounds} For getting containing rectangle
+     * @ensures empty: implies(this.halfWidth <= 0 || this.halfHeight <= 0, !result)
+     * @ensures ellipse: implies(this.halfWidth > 0 && this.halfHeight > 0, result === ((x - this.x) / this.halfWidth * ((x - this.x) / this.halfWidth) + (y - this.y) / this.halfHeight * ((y - this.y) / this.halfHeight) <= 1))
      */
-    public contains(x: number, y: number): boolean
+    public contains(x: float64, y: float64): boolean
     {
         if (this.halfWidth <= 0 || this.halfHeight <= 0)
         {
@@ -284,6 +287,8 @@ export class Ellipse implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Ellipse.copyTo} For copying to another ellipse
      * @see {@link Ellipse.clone} For creating new ellipse copy
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.x, old(ellipse.x)) && Object.is(this.y, old(ellipse.y)) && Object.is(this.halfWidth, old(ellipse.halfWidth)) && Object.is(this.halfHeight, old(ellipse.halfHeight))
      */
     public copyFrom(ellipse: Ellipse): this
     {
@@ -308,6 +313,9 @@ export class Ellipse implements ShapePrimitive
      * @returns Returns given parameter
      * @see {@link Ellipse.copyFrom} For copying from another ellipse
      * @see {@link Ellipse.clone} For creating new ellipse copy
+     * @ensures target: result === ellipse
+     * @ensures copied: Object.is(ellipse.x, old(this.x)) && Object.is(ellipse.y, old(this.y)) && Object.is(ellipse.halfWidth, old(this.halfWidth)) && Object.is(ellipse.halfHeight, old(this.halfHeight))
+     * @ensures kept: Object.is(this.x, old(this.x)) && Object.is(this.y, old(this.y)) && Object.is(this.halfWidth, old(this.halfWidth)) && Object.is(this.halfHeight, old(this.halfHeight))
      */
     public copyTo(ellipse: Ellipse): Ellipse
     {

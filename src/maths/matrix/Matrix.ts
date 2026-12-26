@@ -3,6 +3,7 @@ import { PI_2 } from '../misc/const';
 import { Point } from '../point/Point';
 
 import type { PointData } from '../point/PointData';
+import type { float64 } from '@rattlescript/core';
 
 /**
  * The data structure that contains the position, scale, pivot, skew and rotation of an object.
@@ -65,37 +66,37 @@ export class Matrix
      * Scale on the x axis.
      * @default 1
      */
-    public a: number;
+    public a: float64;
 
     /**
      * Shear on the y axis.
      * @default 0
      */
-    public b: number;
+    public b: float64;
 
     /**
      * Shear on the x axis.
      * @default 0
      */
-    public c: number;
+    public c: float64;
 
     /**
      * Scale on the y axis.
      * @default 1
      */
-    public d: number;
+    public d: float64;
 
     /**
      * Translation on the x axis.
      * @default 0
      */
-    public tx: number;
+    public tx: float64;
 
     /**
      * Translation on the y axis.
      * @default 0
      */
-    public ty: number;
+    public ty: float64;
 
     /**
      * Array representation of the matrix.
@@ -113,7 +114,7 @@ export class Matrix
      * @param tx - x translation
      * @param ty - y translation
      */
-    constructor(a = 1, b = 0, c = 0, d = 1, tx = 0, ty = 0)
+    constructor(a: float64 = 1, b: float64 = 0, c: float64 = 0, d: float64 = 1, tx: float64 = 0, ty: float64 = 0)
     {
         this.a = a;
         this.b = b;
@@ -189,8 +190,10 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.identity} For resetting to identity
      * @see {@link Matrix.fromArray} For setting from array
+     * @ensures self: result === this
+     * @ensures stored: Object.is(this.a, a) && Object.is(this.b, b) && Object.is(this.c, c) && Object.is(this.d, d) && Object.is(this.tx, tx) && Object.is(this.ty, ty)
      */
-    public set(a: number, b: number, c: number, d: number, tx: number, ty: number): this
+    public set(a: float64, b: float64, c: float64, d: float64, tx: float64, ty: float64): this
     {
         this.a = a;
         this.b = b;
@@ -374,8 +377,11 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.set} For setting position directly
      * @see {@link Matrix.setTransform} For complete transform setup
+     * @ensures self: result === this
+     * @ensures moved: Object.is(this.tx, old(this.tx) + x) && Object.is(this.ty, old(this.ty) + y)
+     * @ensures kept: Object.is(this.a, old(this.a)) && Object.is(this.b, old(this.b)) && Object.is(this.c, old(this.c)) && Object.is(this.d, old(this.d))
      */
-    public translate(x: number, y: number): this
+    public translate(x: float64, y: float64): this
     {
         this.tx += x;
         this.ty += y;
@@ -403,8 +409,11 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.setTransform} For setting scale directly
      * @see {@link Matrix.append} For combining transformations
+     * @ensures self: result === this
+     * @ensures x: Object.is(this.a, old(this.a) * x) && Object.is(this.c, old(this.c) * x) && Object.is(this.tx, old(this.tx) * x)
+     * @ensures y: Object.is(this.b, old(this.b) * y) && Object.is(this.d, old(this.d) * y) && Object.is(this.ty, old(this.ty) * y)
      */
-    public scale(x: number, y: number): this
+    public scale(x: float64, y: float64): this
     {
         this.a *= x;
         this.d *= y;
@@ -446,8 +455,16 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.setTransform} For setting rotation directly
      * @see {@link Matrix.append} For combining transformations
+     * @requires Number.isFinite(angle)
+     * @ensures self: result === this
+     * @ensures a: Object.is(this.a, old(this.a) * Math.cos(angle) - old(this.b) * Math.sin(angle))
+     * @ensures b: Object.is(this.b, old(this.a) * Math.sin(angle) + old(this.b) * Math.cos(angle))
+     * @ensures c: Object.is(this.c, old(this.c) * Math.cos(angle) - old(this.d) * Math.sin(angle))
+     * @ensures d: Object.is(this.d, old(this.c) * Math.sin(angle) + old(this.d) * Math.cos(angle))
+     * @ensures tx: Object.is(this.tx, old(this.tx) * Math.cos(angle) - old(this.ty) * Math.sin(angle))
+     * @ensures ty: Object.is(this.ty, old(this.tx) * Math.sin(angle) + old(this.ty) * Math.cos(angle))
      */
-    public rotate(angle: number): this
+    public rotate(angle: float64): this
     {
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
@@ -485,6 +502,10 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.prepend} For prepending transformations
      * @see {@link Matrix.appendFrom} For appending two external matrices
+     * @requires matrix !== this
+     * @ensures self: result === this
+     * @ensures linear: Object.is(this.a, matrix.a * old(this.a) + matrix.b * old(this.c)) && Object.is(this.b, matrix.a * old(this.b) + matrix.b * old(this.d)) && Object.is(this.c, matrix.c * old(this.a) + matrix.d * old(this.c)) && Object.is(this.d, matrix.c * old(this.b) + matrix.d * old(this.d))
+     * @ensures offset: Object.is(this.tx, matrix.tx * old(this.a) + matrix.ty * old(this.c) + old(this.tx)) && Object.is(this.ty, matrix.tx * old(this.b) + matrix.ty * old(this.d) + old(this.ty))
      */
     public append(matrix: Matrix): this
     {
@@ -525,6 +546,9 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.append} For single matrix combination
      * @see {@link Matrix.prepend} For reverse order multiplication
+     * @ensures self: result === this
+     * @ensures linear: Object.is(this.a, old(a.a) * old(b.a) + old(a.b) * old(b.c)) && Object.is(this.b, old(a.a) * old(b.b) + old(a.b) * old(b.d)) && Object.is(this.c, old(a.c) * old(b.a) + old(a.d) * old(b.c)) && Object.is(this.d, old(a.c) * old(b.b) + old(a.d) * old(b.d))
+     * @ensures offset: Object.is(this.tx, old(a.tx) * old(b.a) + old(a.ty) * old(b.c) + old(b.tx)) && Object.is(this.ty, old(a.tx) * old(b.b) + old(a.ty) * old(b.d) + old(b.ty))
      */
     public appendFrom(a: Matrix, b: Matrix): this
     {
@@ -615,6 +639,11 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.append} For appending transformations
      * @see {@link Matrix.appendFrom} For combining external matrices
+     * @requires matrix !== this
+     * @ensures self: result === this
+     * @ensures linearC: implies(!(matrix.a === 1 && matrix.b === 0 && matrix.c === 0 && matrix.d === 1), Object.is(this.c, old(this.c) * matrix.a + old(this.d) * matrix.c))
+     * @ensures moved: implies(matrix.a === 1 && matrix.b === 0 && matrix.c === 0 && matrix.d === 1, Object.is(this.a, old(this.a)) && Object.is(this.b, old(this.b)) && Object.is(this.c, old(this.c)) && Object.is(this.d, old(this.d)))
+     * @ensures offset: Object.is(this.tx, old(this.tx) * matrix.a + old(this.ty) * matrix.c + matrix.tx) && Object.is(this.ty, old(this.tx) * matrix.b + old(this.ty) * matrix.d + matrix.ty)
      */
     public prepend(matrix: Matrix): this
     {
@@ -742,6 +771,9 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.identity} For resetting to identity
      * @see {@link Matrix.applyInverse} For inverse transformations
+     * @ensures self: result === this
+     * @ensures linear: Object.is(this.a, old(this.d) / (old(this.a) * old(this.d) - old(this.b) * old(this.c))) && Object.is(this.b, -old(this.b) / (old(this.a) * old(this.d) - old(this.b) * old(this.c))) && Object.is(this.c, -old(this.c) / (old(this.a) * old(this.d) - old(this.b) * old(this.c))) && Object.is(this.d, old(this.a) / (old(this.a) * old(this.d) - old(this.b) * old(this.c)))
+     * @ensures offset: Object.is(this.tx, (old(this.c) * old(this.ty) - old(this.d) * old(this.tx)) / (old(this.a) * old(this.d) - old(this.b) * old(this.c))) && Object.is(this.ty, -(old(this.a) * old(this.ty) - old(this.b) * old(this.tx)) / (old(this.a) * old(this.d) - old(this.b) * old(this.c)))
      */
     public invert(): this
     {
@@ -787,6 +819,7 @@ export class Matrix
      * @returns True if matrix has no transformations
      * @see {@link Matrix.identity} For resetting to identity
      * @see {@link Matrix.IDENTITY} For constant identity matrix
+     * @ensures result === (this.a === 1 && this.b === 0 && this.c === 0 && this.d === 1 && this.tx === 0 && this.ty === 0)
      */
     public isIdentity(): boolean
     {
@@ -820,6 +853,8 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.IDENTITY} For constant identity matrix
      * @see {@link Matrix.isIdentity} For checking identity state
+     * @ensures self: result === this
+     * @ensures identity: this.a === 1 && this.b === 0 && this.c === 0 && this.d === 1 && this.tx === 0 && this.ty === 0
      */
     public identity(): this
     {
@@ -836,6 +871,8 @@ export class Matrix
     /**
      * Creates a new Matrix object with the same values as this one.
      * @returns A copy of this matrix. Good for chaining method calls.
+     * @ensures fresh: result !== this
+     * @ensures copied: Object.is(result.a, this.a) && Object.is(result.b, this.b) && Object.is(result.c, this.c) && Object.is(result.d, this.d) && Object.is(result.tx, this.tx) && Object.is(result.ty, this.ty)
      */
     public clone(): Matrix
     {
@@ -873,6 +910,9 @@ export class Matrix
      * @returns A copy of this matrix. Good for chaining method calls.
      * @see {@link Matrix.copyTo} For copying to existing matrix
      * @see {@link Matrix.copyFrom} For copying from another matrix
+     * @ensures target: result === matrix
+     * @ensures copied: Object.is(matrix.a, old(this.a)) && Object.is(matrix.b, old(this.b)) && Object.is(matrix.c, old(this.c)) && Object.is(matrix.d, old(this.d)) && Object.is(matrix.tx, old(this.tx)) && Object.is(matrix.ty, old(this.ty))
+     * @ensures kept: Object.is(this.a, old(this.a)) && Object.is(this.b, old(this.b)) && Object.is(this.c, old(this.c)) && Object.is(this.d, old(this.d)) && Object.is(this.tx, old(this.tx)) && Object.is(this.ty, old(this.ty))
      */
     public copyTo(matrix: Matrix): Matrix
     {
@@ -901,6 +941,8 @@ export class Matrix
      * @returns This matrix. Good for chaining method calls.
      * @see {@link Matrix.clone} For creating new matrix copy
      * @see {@link Matrix.copyTo} For copying to another matrix
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.a, old(matrix.a)) && Object.is(this.b, old(matrix.b)) && Object.is(this.c, old(matrix.c)) && Object.is(this.d, old(matrix.d)) && Object.is(this.tx, old(matrix.tx)) && Object.is(this.ty, old(matrix.ty))
      */
     public copyFrom(matrix: Matrix): this
     {
@@ -935,6 +977,7 @@ export class Matrix
      * @returns True if matrices are identical
      * @see {@link Matrix.copyFrom} For copying matrix values
      * @see {@link Matrix.isIdentity} For identity comparison
+     * @ensures fields: result === (this.a === matrix.a && this.b === matrix.b && this.c === matrix.c && this.d === matrix.d && this.tx === matrix.tx && this.ty === matrix.ty)
      */
     public equals(matrix: Matrix)
     {

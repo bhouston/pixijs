@@ -5,6 +5,7 @@ import type { Bounds } from '../../scene/container/bounds/Bounds';
 import type { Matrix } from '../matrix/Matrix';
 import type { SHAPE_PRIMITIVE } from '../misc/const';
 import type { ShapePrimitive } from './ShapePrimitive';
+import type { float64 } from '@rattlescript/core';
 
 const tempPoints = [new Point(), new Point(), new Point(), new Point()];
 
@@ -72,7 +73,7 @@ export class Rectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public x: number;
+    public x: float64;
 
     /**
      * The Y coordinate of the upper-left corner of the rectangle
@@ -84,7 +85,7 @@ export class Rectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public y: number;
+    public y: float64;
 
     /**
      * The overall width of this rectangle
@@ -96,7 +97,7 @@ export class Rectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public width: number;
+    public width: float64;
 
     /**
      * The overall height of this rectangle
@@ -108,7 +109,7 @@ export class Rectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public height: number;
+    public height: float64;
 
     /**
      * @param x - The X coordinate of the upper-left corner of the rectangle
@@ -116,7 +117,7 @@ export class Rectangle implements ShapePrimitive
      * @param width - The overall width of the rectangle
      * @param height - The overall height of the rectangle
      */
-    constructor(x: string | number = 0, y: string | number = 0, width: string | number = 0, height: string | number = 0)
+    constructor(x: string | float64 = 0, y: string | float64 = 0, width: string | float64 = 0, height: string | float64 = 0)
     {
         this.x = Number(x);
         this.y = Number(y);
@@ -144,8 +145,9 @@ export class Rectangle implements ShapePrimitive
      * @returns The x-coordinate of the left edge
      * @see {@link Rectangle.right} For right edge position
      * @see {@link Rectangle.x} For direct x-coordinate access
+     * @ensures Object.is(result, this.x)
      */
-    get left(): number
+    get left(): float64
     {
         return this.x;
     }
@@ -170,8 +172,10 @@ export class Rectangle implements ShapePrimitive
      * @returns The x-coordinate of the right edge
      * @see {@link Rectangle.left} For left edge position
      * @see {@link Rectangle.width} For width value
+     * @ensures edge: Object.is(result, this.x + this.width)
+     * @ensures after: implies(this.width >= 0 && Number.isFinite(this.x), result >= this.x)
      */
-    get right(): number
+    get right(): float64
     {
         return this.x + this.width;
     }
@@ -196,8 +200,9 @@ export class Rectangle implements ShapePrimitive
      * @returns The y-coordinate of the top edge
      * @see {@link Rectangle.bottom} For bottom edge position
      * @see {@link Rectangle.y} For direct y-coordinate access
+     * @ensures Object.is(result, this.y)
      */
-    get top(): number
+    get top(): float64
     {
         return this.y;
     }
@@ -222,8 +227,10 @@ export class Rectangle implements ShapePrimitive
      * @returns The y-coordinate of the bottom edge
      * @see {@link Rectangle.top} For top edge position
      * @see {@link Rectangle.height} For height value
+     * @ensures edge: Object.is(result, this.y + this.height)
+     * @ensures after: implies(this.height >= 0 && Number.isFinite(this.y), result >= this.y)
      */
-    get bottom(): number
+    get bottom(): float64
     {
         return this.y + this.height;
     }
@@ -239,6 +246,8 @@ export class Rectangle implements ShapePrimitive
      * @returns True if the rectangle has no area
      * @see {@link Rectangle.width} For width value
      * @see {@link Rectangle.height} For height value
+     * @ensures zero: implies(Number.isFinite(this.x) && Number.isFinite(this.y) && (this.width === 0 || this.height === 0), result)
+     * @ensures area: implies(result, !(this.x + this.width > this.x && this.y + this.height > this.y))
      */
     public isEmpty(): boolean
     {
@@ -299,6 +308,9 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Bounds} For bounds object structure
      * @see {@link Rectangle.getBounds} For getting rectangle bounds
+     * @ensures self: result === this
+     * @ensures start: Object.is(this.x, bounds.minX) && Object.is(this.y, bounds.minY)
+     * @ensures size: Object.is(this.width, bounds.maxX - bounds.minX) && Object.is(this.height, bounds.maxY - bounds.minY)
      */
     public copyFromBounds(bounds: Bounds): this
     {
@@ -328,6 +340,8 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Rectangle.copyTo} For copying to another rectangle
      * @see {@link Rectangle.clone} For creating new rectangle copy
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.x, old(rectangle.x)) && Object.is(this.y, old(rectangle.y)) && Object.is(this.width, old(rectangle.width)) && Object.is(this.height, old(rectangle.height))
      */
     public copyFrom(rectangle: Rectangle): Rectangle
     {
@@ -357,6 +371,9 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns given parameter
      * @see {@link Rectangle.copyFrom} For copying from another rectangle
      * @see {@link Rectangle.clone} For creating new rectangle copy
+     * @ensures target: result === rectangle
+     * @ensures copied: Object.is(rectangle.x, old(this.x)) && Object.is(rectangle.y, old(this.y)) && Object.is(rectangle.width, old(this.width)) && Object.is(rectangle.height, old(this.height))
+     * @ensures kept: Object.is(this.x, old(this.x)) && Object.is(this.y, old(this.y)) && Object.is(this.width, old(this.width)) && Object.is(this.height, old(this.height))
      */
     public copyTo(rectangle: Rectangle): Rectangle
     {
@@ -381,8 +398,10 @@ export class Rectangle implements ShapePrimitive
      * @returns Whether the x/y coordinates are within this Rectangle
      * @see {@link Rectangle.containsRect} For rectangle containment
      * @see {@link Rectangle.strokeContains} For checking stroke intersection
+     * @ensures inside: implies(result, this.x <= x && x < this.x + this.width && this.y <= y && y < this.y + this.height)
+     * @ensures all: implies(this.width > 0 && this.height > 0 && this.x <= x && x < this.x + this.width && this.y <= y && y < this.y + this.height, result)
      */
-    public contains(x: number, y: number): boolean
+    public contains(x: float64, y: float64): boolean
     {
         if (this.width <= 0 || this.height <= 0)
         {
@@ -598,8 +617,11 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Rectangle.enlarge} For growing to include another rectangle
      * @see {@link Rectangle.fit} For shrinking to fit within another rectangle
+     * @ensures self: result === this
+     * @ensures moved: Object.is(this.x, old(this.x) - paddingX) && Object.is(this.y, old(this.y) - paddingY)
+     * @ensures grown: Object.is(this.width, old(this.width) + paddingX * 2) && Object.is(this.height, old(this.height) + paddingY * 2)
      */
-    public pad(paddingX = 0, paddingY = paddingX): this
+    public pad(paddingX: float64 = 0, paddingY: float64 = paddingX): this
     {
         this.x -= paddingX;
         this.y -= paddingY;
@@ -623,6 +645,11 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Rectangle.enlarge} For growing to include another rectangle
      * @see {@link Rectangle.pad} For adding padding around the rectangle
+     * @requires Number.isFinite(this.x) && Number.isFinite(this.y) && Number.isFinite(this.width) && Number.isFinite(this.height) && Number.isFinite(rectangle.x) && Number.isFinite(rectangle.y) && Number.isFinite(rectangle.width) && Number.isFinite(rectangle.height)
+     * @ensures self: result === this
+     * @ensures start: this.x === Math.max(old(this.x), old(rectangle.x)) && this.y === Math.max(old(this.y), old(rectangle.y))
+     * @ensures size: this.width >= 0 && this.height >= 0
+     * @ensures end: Object.is(this.width, Math.max(Math.min(old(this.x) + old(this.width), old(rectangle.x) + old(rectangle.width)) - this.x, 0)) && Object.is(this.height, Math.max(Math.min(old(this.y) + old(this.height), old(rectangle.y) + old(rectangle.height)) - this.y, 0))
      */
     public fit(rectangle: Rectangle): this
     {
@@ -660,8 +687,9 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Rectangle.fit} For constraining to bounds
      * @see {@link Rectangle.enlarge} For growing dimensions
+     * @ensures self: result === this
      */
-    public ceil(resolution = 1, eps = 0.001): this
+    public ceil(resolution: float64 = 1, eps: float64 = 0.001): this
     {
         const x2 = Math.ceil((this.x + this.width - eps) * resolution) / resolution;
         const y2 = Math.ceil((this.y + this.height - eps) * resolution) / resolution;
@@ -692,8 +720,11 @@ export class Rectangle implements ShapePrimitive
      * @param x - The factor by which to scale the horizontal properties (x, width).
      * @param y - The factor by which to scale the vertical properties (y, height).
      * @returns Returns itself
+     * @ensures self: result === this
+     * @ensures x: Object.is(this.x, old(this.x) * x) && Object.is(this.width, old(this.width) * x)
+     * @ensures y: Object.is(this.y, old(this.y) * y) && Object.is(this.height, old(this.height) * y)
      */
-    public scale(x: number, y: number = x): this
+    public scale(x: float64, y: float64 = x): this
     {
         this.x *= x;
         this.y *= y;
@@ -723,6 +754,10 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Rectangle.fit} For shrinking to fit within another rectangle
      * @see {@link Rectangle.pad} For adding padding around the rectangle
+     * @requires Number.isFinite(this.x) && Number.isFinite(this.y) && Number.isFinite(this.width) && Number.isFinite(this.height) && Number.isFinite(rectangle.x) && Number.isFinite(rectangle.y) && Number.isFinite(rectangle.width) && Number.isFinite(rectangle.height)
+     * @ensures self: result === this
+     * @ensures start: this.x === Math.min(old(this.x), old(rectangle.x)) && this.y === Math.min(old(this.y), old(rectangle.y))
+     * @ensures size: Object.is(this.width, Math.max(old(this.x) + old(this.width), old(rectangle.x) + old(rectangle.width)) - this.x) && Object.is(this.height, Math.max(old(this.y) + old(this.height), old(rectangle.y) + old(rectangle.height)) - this.y)
      */
     public enlarge(rectangle: Rectangle): this
     {
@@ -791,6 +826,9 @@ export class Rectangle implements ShapePrimitive
      * @returns True if other is fully contained within this Rectangle
      * @see {@link Rectangle.contains} For point containment
      * @see {@link Rectangle.intersects} For overlap testing
+     * @ensures empty: implies(this.width <= 0 || this.height <= 0, !result)
+     * @ensures start: implies(result, other.x >= this.x && other.y >= this.y && other.x + other.width >= this.x && other.y + other.height >= this.y)
+     * @ensures end: implies(result, other.x + other.width <= this.x + this.width && other.y + other.height <= this.y + this.height)
      */
     public containsRect(other: Rectangle): boolean
     {
@@ -827,8 +865,10 @@ export class Rectangle implements ShapePrimitive
      * @returns Returns itself for method chaining
      * @see {@link Rectangle.copyFrom} For copying from another rectangle
      * @see {@link Rectangle.clone} For creating a new copy
+     * @ensures self: result === this
+     * @ensures stored: Object.is(this.x, x) && Object.is(this.y, y) && Object.is(this.width, width) && Object.is(this.height, height)
      */
-    public set(x: number, y: number, width: number, height: number): this
+    public set(x: float64, y: float64, width: float64, height: float64): this
     {
         this.x = x;
         this.y = y;

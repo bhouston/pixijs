@@ -2,6 +2,7 @@ import { Rectangle } from './Rectangle';
 
 import type { SHAPE_PRIMITIVE } from '../misc/const';
 import type { ShapePrimitive } from './ShapePrimitive';
+import type { float64 } from '@rattlescript/core';
 
 /**
  * The Circle object represents a circle shape in a two-dimensional coordinate system.
@@ -43,7 +44,7 @@ export class Circle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public x: number;
+    public x: float64;
 
     /**
      * The Y coordinate of the center of this circle
@@ -58,7 +59,7 @@ export class Circle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public y: number;
+    public y: float64;
 
     /**
      * The radius of the circle
@@ -73,7 +74,7 @@ export class Circle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public radius: number;
+    public radius: float64;
 
     /**
      * The type of the object, mainly used to avoid `instanceof` checks.
@@ -104,7 +105,7 @@ export class Circle implements ShapePrimitive
      * @param y - The Y coordinate of the center of this circle
      * @param radius - The radius of the circle
      */
-    constructor(x = 0, y = 0, radius = 0)
+    constructor(x: float64 = 0, y: float64 = 0, radius: float64 = 0)
     {
         this.x = x;
         this.y = y;
@@ -160,8 +161,10 @@ export class Circle implements ShapePrimitive
      * @returns Whether the x/y coordinates are within this Circle
      * @see {@link Circle.strokeContains} For checking stroke intersection
      * @see {@link Circle.getBounds} For getting bounding box
+     * @ensures empty: implies(this.radius <= 0, !result)
+     * @ensures disc: implies(this.radius > 0, result === ((this.x - x) * (this.x - x) + (this.y - y) * (this.y - y) <= this.radius * this.radius))
      */
-    public contains(x: number, y: number): boolean
+    public contains(x: float64, y: float64): boolean
     {
         if (this.radius <= 0) return false;
 
@@ -195,8 +198,10 @@ export class Circle implements ShapePrimitive
      * @returns Whether the x/y coordinates are within this Circle's stroke
      * @see {@link Circle.contains} For checking fill containment
      * @see {@link Circle.getBounds} For getting stroke bounds
+     * @requires Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(this.x) && Number.isFinite(this.y) && Math.abs(x) <= 1e100 && Math.abs(y) <= 1e100 && Math.abs(this.x) <= 1e100 && Math.abs(this.y) <= 1e100
+     * @ensures point: implies(this.radius === 0, !result)
      */
-    public strokeContains(x: number, y: number, width: number, alignment: number = 0.5): boolean
+    public strokeContains(x: float64, y: float64, width: float64, alignment: float64 = 0.5): boolean
     {
         if (this.radius === 0) return false;
 
@@ -253,6 +258,8 @@ export class Circle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link Circle.copyTo} For copying to another circle
      * @see {@link Circle.clone} For creating new circle copy
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.x, old(circle.x)) && Object.is(this.y, old(circle.y)) && Object.is(this.radius, old(circle.radius))
      */
     public copyFrom(circle: Circle): this
     {
@@ -276,6 +283,9 @@ export class Circle implements ShapePrimitive
      * @returns Returns given parameter
      * @see {@link Circle.copyFrom} For copying from another circle
      * @see {@link Circle.clone} For creating new circle copy
+     * @ensures target: result === circle
+     * @ensures copied: Object.is(circle.x, old(this.x)) && Object.is(circle.y, old(this.y)) && Object.is(circle.radius, old(this.radius))
+     * @ensures kept: Object.is(this.x, old(this.x)) && Object.is(this.y, old(this.y)) && Object.is(this.radius, old(this.radius))
      */
     public copyTo(circle: Circle): Circle
     {

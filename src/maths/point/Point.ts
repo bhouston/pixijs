@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import type { PointData } from './PointData';
 import type { PointLike } from './PointLike';
+import type { float64 } from '@rattlescript/core';
 
 // eslint-disable-next-line max-len
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type, requireExport/require-export-jsdoc, requireMemberAPI/require-member-api-doc
@@ -49,7 +50,7 @@ export class Point implements PointLike
      * const width = rightPoint.x - leftPoint.x;
      * ```
      */
-    public x = 0;
+    public x: float64 = 0;
     /**
      * Position of the point on the y axis
      * @example
@@ -62,14 +63,14 @@ export class Point implements PointLike
      * const height = bottomPoint.y - topPoint.y;
      * ```
      */
-    public y = 0;
+    public y: float64 = 0;
 
     /**
      * Creates a new `Point`
      * @param {number} [x=0] - position of the point on the x axis
      * @param {number} [y=0] - position of the point on the y axis
      */
-    constructor(x = 0, y = 0)
+    constructor(x: float64 = 0, y: float64 = 0)
     {
         this.x = x;
         this.y = y;
@@ -99,6 +100,8 @@ export class Point implements PointLike
      * @returns A clone of this point
      * @see {@link Point.copyFrom} For copying into existing point
      * @see {@link Point.copyTo} For copying to existing point
+     * @ensures fresh: result !== this
+     * @ensures copied: Object.is(result.x, this.x) && Object.is(result.y, this.y)
      */
     public clone(): Point
     {
@@ -127,6 +130,8 @@ export class Point implements PointLike
      * @returns The point instance itself
      * @see {@link Point.copyTo} For copying to another point
      * @see {@link Point.clone} For creating new point copy
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.x, old(p.x)) && Object.is(this.y, old(p.y))
      */
     public copyFrom(p: PointData): this
     {
@@ -179,6 +184,7 @@ export class Point implements PointLike
      * @returns `true` if both `x` and `y` are equal
      * @see {@link Point.copyFrom} For making points equal
      * @see {@link PointData} For point data interface
+     * @ensures result === (this.x === p.x && this.y === p.y)
      */
     public equals(p: PointData): boolean
     {
@@ -208,8 +214,10 @@ export class Point implements PointLike
      * @returns The point instance itself
      * @see {@link Point.copyFrom} For copying from another point
      * @see {@link Point.equals} For comparing positions
+     * @ensures self: result === this
+     * @ensures stored: Object.is(this.x, x) && Object.is(this.y, y)
      */
-    public set(x = 0, y: number = x): this
+    public set(x: float64 = 0, y: float64 = x): this
     {
         this.x = x;
         this.y = y;

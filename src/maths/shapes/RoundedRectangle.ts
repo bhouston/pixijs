@@ -2,6 +2,7 @@ import { type SHAPE_PRIMITIVE } from '../misc/const';
 import { Rectangle } from './Rectangle';
 
 import type { ShapePrimitive } from './ShapePrimitive';
+import type { float64 } from '@rattlescript/core';
 
 const isCornerWithinStroke = (
     pX: number,
@@ -54,7 +55,7 @@ export class RoundedRectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public x: number;
+    public x: float64;
 
     /**
      * The Y coordinate of the upper-left corner of the rounded rectangle
@@ -66,7 +67,7 @@ export class RoundedRectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public y: number;
+    public y: float64;
 
     /**
      * The overall width of this rounded rectangle
@@ -78,7 +79,7 @@ export class RoundedRectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public width: number;
+    public width: float64;
 
     /**
      * The overall height of this rounded rectangle
@@ -90,7 +91,7 @@ export class RoundedRectangle implements ShapePrimitive
      * ```
      * @default 0
      */
-    public height: number;
+    public height: float64;
 
     /**
      * Controls the radius of the rounded corners
@@ -112,7 +113,7 @@ export class RoundedRectangle implements ShapePrimitive
      * - Higher values create more rounded corners
      * @default 20
      */
-    public radius: number;
+    public radius: float64;
 
     /**
      * The type of the object, mainly used to avoid `instanceof` checks
@@ -140,7 +141,7 @@ export class RoundedRectangle implements ShapePrimitive
      * @param height - The overall height of this rounded rectangle
      * @param radius - Controls the radius of the rounded corners
      */
-    constructor(x = 0, y = 0, width = 0, height = 0, radius = 20)
+    constructor(x: float64 = 0, y: float64 = 0, width: float64 = 0, height: float64 = 0, radius: float64 = 20)
     {
         this.x = x;
         this.y = y;
@@ -226,6 +227,8 @@ export class RoundedRectangle implements ShapePrimitive
      * @returns Returns itself
      * @see {@link RoundedRectangle.copyTo} For copying to another rectangle
      * @see {@link RoundedRectangle.clone} For creating new rectangle copy
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.x, old(rectangle.x)) && Object.is(this.y, old(rectangle.y)) && Object.is(this.width, old(rectangle.width)) && Object.is(this.height, old(rectangle.height)) && Object.is(this.radius, old(rectangle.radius))
      */
     public copyFrom(rectangle: RoundedRectangle): this
     {
@@ -256,6 +259,9 @@ export class RoundedRectangle implements ShapePrimitive
      * @returns Returns given parameter
      * @see {@link RoundedRectangle.copyFrom} For copying from another rectangle
      * @see {@link RoundedRectangle.clone} For creating new rectangle copy
+     * @ensures target: result === rectangle
+     * @ensures copied: Object.is(rectangle.x, old(this.x)) && Object.is(rectangle.y, old(this.y)) && Object.is(rectangle.width, old(this.width)) && Object.is(rectangle.height, old(this.height)) && Object.is(rectangle.radius, old(this.radius))
+     * @ensures kept: Object.is(this.x, old(this.x)) && Object.is(this.y, old(this.y)) && Object.is(this.width, old(this.width)) && Object.is(this.height, old(this.height)) && Object.is(this.radius, old(this.radius))
      */
     public copyTo(rectangle: RoundedRectangle): RoundedRectangle
     {
@@ -282,8 +288,10 @@ export class RoundedRectangle implements ShapePrimitive
      * @returns Whether the x/y coordinates are within this Rounded Rectangle
      * @see {@link RoundedRectangle.strokeContains} For checking stroke intersection
      * @see {@link RoundedRectangle.getBounds} For getting containing rectangle
+     * @ensures empty: implies(this.width <= 0 || this.height <= 0, !result)
+     * @ensures inside: implies(result, this.x <= x && x <= this.x + this.width && this.y <= y && y <= this.y + this.height)
      */
-    public contains(x: number, y: number): boolean
+    public contains(x: float64, y: float64): boolean
     {
         if (this.width <= 0 || this.height <= 0)
         {
