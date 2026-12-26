@@ -1,6 +1,8 @@
 import { Matrix } from '../../../maths/matrix/Matrix';
 import { Rectangle } from '../../../maths/shapes/Rectangle';
 
+import type { float64 } from '@rattlescript/core';
+
 /**
  * A simple axis-aligned bounding box (AABB) data structure used to define rectangular boundaries.
  * Provides a clearer alternative to array-based bounds representation [minX, minY, maxX, maxY].
@@ -85,7 +87,7 @@ export class Bounds
      * ```
      * @default Infinity
      */
-    public minX = Infinity;
+    public minX: float64 = Infinity;
 
     /**
      * The minimum Y coordinate of the bounds.
@@ -98,7 +100,7 @@ export class Bounds
      * ```
      * @default Infinity
      */
-    public minY = Infinity;
+    public minY: float64 = Infinity;
 
     /**
      * The maximum X coordinate of the bounds.
@@ -113,7 +115,7 @@ export class Bounds
      * ```
      * @default -Infinity
      */
-    public maxX = -Infinity;
+    public maxX: float64 = -Infinity;
 
     /**
      * The maximum Y coordinate of the bounds.
@@ -128,7 +130,7 @@ export class Bounds
      * ```
      * @default -Infinity
      */
-    public maxY = -Infinity;
+    public maxY: float64 = -Infinity;
 
     /**
      * The transformation matrix applied to this bounds object.
@@ -164,7 +166,7 @@ export class Bounds
      * @param maxX - The maximum X coordinate of the bounds.
      * @param maxY - The maximum Y coordinate of the bounds.
      */
-    constructor(minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity)
+    constructor(minX: float64 = Infinity, minY: float64 = Infinity, maxX: float64 = -Infinity, maxY: float64 = -Infinity)
     {
         this.minX = minX;
         this.minY = minY;
@@ -193,6 +195,7 @@ export class Bounds
      * @returns True if bounds are empty (have no area)
      * @see {@link Bounds#clear} For resetting bounds
      * @see {@link Bounds#isValid} For checking validity
+     * @ensures result === (this.minX > this.maxX || this.minY > this.maxY)
      */
     public isEmpty(): boolean
     {
@@ -281,8 +284,9 @@ export class Bounds
      * @param y1 - Bottom Y coordinate of frame
      * @see {@link Bounds#addFrame} For matrix-aware bounds setting
      * @see {@link Bounds#clear} For resetting bounds
+     * @ensures stored: Object.is(this.minX, x0) && Object.is(this.minY, y0) && Object.is(this.maxX, x1) && Object.is(this.maxY, y1)
      */
-    public set(x0: number, y0: number, x1: number, y1: number)
+    public set(x0: float64, y0: float64, x1: float64, y1: float64)
     {
         this.minX = x0;
         this.minY = y0;
@@ -433,6 +437,9 @@ export class Bounds
      * @param mask - The Bounds to use as a mask
      * @see {@link Bounds#addBounds} For union operation
      * @see {@link Bounds#fit} For fitting to rectangle
+     * @requires !Number.isNaN(this.minX) && !Number.isNaN(this.minY) && !Number.isNaN(this.maxX) && !Number.isNaN(this.maxY) && !Number.isNaN(mask.minX) && !Number.isNaN(mask.minY) && !Number.isNaN(mask.maxX) && !Number.isNaN(mask.maxY)
+     * @ensures min: this.minX === Math.max(old(this.minX), old(mask.minX)) && this.minY === Math.max(old(this.minY), old(mask.minY))
+     * @ensures max: this.maxX === Math.min(old(this.maxX), old(mask.maxX)) && this.maxY === Math.min(old(this.maxY), old(mask.maxY))
      */
     public addBoundsMask(mask: Bounds): void
     {
@@ -541,8 +548,12 @@ export class Bounds
      * @returns This bounds object for chaining
      * @see {@link Bounds#fit} For fitting to Rectangle
      * @see {@link Bounds#addBoundsMask} For intersection
+     * @requires !Number.isNaN(this.minX) && !Number.isNaN(this.minY) && !Number.isNaN(this.maxX) && !Number.isNaN(this.maxY) && !Number.isNaN(left) && !Number.isNaN(right) && !Number.isNaN(top) && !Number.isNaN(bottom)
+     * @ensures self: result === this
+     * @ensures min: this.minX === Math.max(old(this.minX), left) && this.minY === Math.max(old(this.minY), top)
+     * @ensures max: this.maxX === Math.min(old(this.maxX), right) && this.maxY === Math.min(old(this.maxY), bottom)
      */
-    public fitBounds(left: number, right: number, top: number, bottom: number): this
+    public fitBounds(left: float64, right: float64, top: float64, bottom: float64): this
     {
         if (this.minX < left) this.minX = left;
         if (this.maxX > right) this.maxX = right;
@@ -573,8 +584,11 @@ export class Bounds
      * @returns This bounds object for chaining
      * @see {@link Bounds#fit} For constraining bounds
      * @see {@link Bounds#scale} For uniform scaling
+     * @ensures self: result === this
+     * @ensures x: Object.is(this.minX, old(this.minX) - paddingX) && Object.is(this.maxX, old(this.maxX) + paddingX)
+     * @ensures y: Object.is(this.minY, old(this.minY) - paddingY) && Object.is(this.maxY, old(this.maxY) + paddingY)
      */
-    public pad(paddingX: number, paddingY: number = paddingX): this
+    public pad(paddingX: float64, paddingY: float64 = paddingX): this
     {
         this.minX -= paddingX;
         this.maxX += paddingX;
@@ -600,6 +614,9 @@ export class Bounds
      * @returns This bounds object for chaining
      * @see {@link Bounds#scale} For size adjustments
      * @see {@link Bounds#fit} For constraining bounds
+     * @requires !Number.isNaN(this.minX) && !Number.isNaN(this.minY) && !Number.isNaN(this.maxX) && !Number.isNaN(this.maxY)
+     * @ensures self: result === this
+     * @ensures whole: Object.is(this.minX, Math.floor(old(this.minX))) && Object.is(this.minY, Math.floor(old(this.minY))) && Object.is(this.maxX, Math.ceil(old(this.maxX))) && Object.is(this.maxY, Math.ceil(old(this.maxY)))
      */
     public ceil(): this
     {
@@ -651,8 +668,11 @@ export class Bounds
      * @returns This bounds object for chaining
      * @see {@link Bounds#pad} For adding padding
      * @see {@link Bounds#fit} For constraining size
+     * @ensures self: result === this
+     * @ensures x: Object.is(this.minX, old(this.minX) * x) && Object.is(this.maxX, old(this.maxX) * x)
+     * @ensures y: Object.is(this.minY, old(this.minY) * y) && Object.is(this.maxY, old(this.maxY) * y)
      */
-    public scale(x: number, y: number = x): this
+    public scale(x: float64, y: float64 = x): this
     {
         this.minX *= x;
         this.minY *= y;
@@ -678,12 +698,17 @@ export class Bounds
      * // Width stays the same
      * console.log(bounds.width); // Still 100
      * ```
+     * @ensures Object.is(result, this.minX)
      */
-    get x(): number
+    get x(): float64
     {
         return this.minX;
     }
-    set x(value: number)
+    /**
+     * @ensures moved: Object.is(this.minX, value) && Object.is(this.maxX, value + (old(this.maxX) - old(this.minX)))
+     * @ensures kept: Object.is(this.minY, old(this.minY)) && Object.is(this.maxY, old(this.maxY))
+     */
+    set x(value: float64)
     {
         const width = this.maxX - this.minX;
 
@@ -707,13 +732,18 @@ export class Bounds
      * // Height stays the same
      * console.log(bounds.height); // Still 100
      * ```
+     * @ensures Object.is(result, this.minY)
      */
-    get y(): number
+    get y(): float64
     {
         return this.minY;
     }
 
-    set y(value: number)
+    /**
+     * @ensures moved: Object.is(this.minY, value) && Object.is(this.maxY, value + (old(this.maxY) - old(this.minY)))
+     * @ensures kept: Object.is(this.minX, old(this.minX)) && Object.is(this.maxX, old(this.maxX))
+     */
+    set y(value: float64)
     {
         const height = this.maxY - this.minY;
 
@@ -733,13 +763,19 @@ export class Bounds
      * bounds.width = 200;
      * console.log(bounds.maxX - bounds.minX); // 200
      * ```
+     * @ensures size: Object.is(result, this.maxX - this.minX)
+     * @ensures positive: implies(this.minX < this.maxX, result > 0)
      */
-    get width(): number
+    get width(): float64
     {
         return this.maxX - this.minX;
     }
 
-    set width(value: number)
+    /**
+     * @ensures end: Object.is(this.maxX, old(this.minX) + value)
+     * @ensures kept: Object.is(this.minX, old(this.minX)) && Object.is(this.minY, old(this.minY)) && Object.is(this.maxY, old(this.maxY))
+     */
+    set width(value: float64)
     {
         this.maxX = this.minX + value;
     }
@@ -756,13 +792,19 @@ export class Bounds
      * bounds.height = 150;
      * console.log(bounds.maxY - bounds.minY); // 150
      * ```
+     * @ensures size: Object.is(result, this.maxY - this.minY)
+     * @ensures positive: implies(this.minY < this.maxY, result > 0)
      */
-    get height(): number
+    get height(): float64
     {
         return this.maxY - this.minY;
     }
 
-    set height(value: number)
+    /**
+     * @ensures end: Object.is(this.maxY, old(this.minY) + value)
+     * @ensures kept: Object.is(this.minX, old(this.minX)) && Object.is(this.minY, old(this.minY)) && Object.is(this.maxX, old(this.maxX))
+     */
+    set height(value: float64)
     {
         this.maxY = this.minY + value;
     }
@@ -777,8 +819,9 @@ export class Bounds
      * console.log(bounds.left === bounds.minX); // true
      * ```
      * @readonly
+     * @ensures Object.is(result, this.minX)
      */
-    get left(): number
+    get left(): float64
     {
         return this.minX;
     }
@@ -793,8 +836,9 @@ export class Bounds
      * console.log(bounds.right === bounds.maxX); // true
      * ```
      * @readonly
+     * @ensures Object.is(result, this.maxX)
      */
-    get right(): number
+    get right(): float64
     {
         return this.maxX;
     }
@@ -809,8 +853,9 @@ export class Bounds
      * console.log(bounds.top === bounds.minY); // true
      * ```
      * @readonly
+     * @ensures Object.is(result, this.minY)
      */
-    get top(): number
+    get top(): float64
     {
         return this.minY;
     }
@@ -825,8 +870,9 @@ export class Bounds
      * console.log(bounds.bottom === bounds.maxY); // true
      * ```
      * @readonly
+     * @ensures Object.is(result, this.maxY)
      */
-    get bottom(): number
+    get bottom(): float64
     {
         return this.maxY;
     }
@@ -847,6 +893,8 @@ export class Bounds
      * @readonly
      * @see {@link Bounds#isEmpty} For checking empty state
      * @see {@link Bounds#isValid} For checking validity
+     * @ensures area: result === (this.maxX - this.minX > 0 && this.maxY - this.minY > 0)
+     * @ensures order: implies(result, this.minX < this.maxX && this.minY < this.maxY)
      */
     get isPositive(): boolean
     {
@@ -868,6 +916,8 @@ export class Bounds
      * @readonly
      * @see {@link Bounds#isEmpty} For checking empty state
      * @see {@link Bounds#isPositive} For checking dimensions
+     * @ensures empty: implies(this.minX === Infinity && this.minY === Infinity, !result)
+     * @ensures finite: implies(Math.abs(this.minX) <= 1e300 && Math.abs(this.minY) <= 1e300, result)
      */
     get isValid(): boolean
     {
@@ -960,8 +1010,9 @@ export class Bounds
      * @returns True if the point is inside the bounds
      * @see {@link Bounds#isPositive} For valid bounds check
      * @see {@link Bounds#rectangle} For Rectangle representation
+     * @ensures result === (this.minX <= x && x <= this.maxX && this.minY <= y && y <= this.maxY)
      */
-    public containsPoint(x: number, y: number): boolean
+    public containsPoint(x: float64, y: float64): boolean
     {
         if (this.minX <= x && this.minY <= y && this.maxX >= x && this.maxY >= y)
         {
@@ -1002,6 +1053,8 @@ export class Bounds
      * @param bounds - The bounds to copy from
      * @returns This bounds object for chaining
      * @see {@link Bounds#clone} For creating new instances
+     * @ensures self: result === this
+     * @ensures copied: Object.is(this.minX, old(bounds.minX)) && Object.is(this.minY, old(bounds.minY)) && Object.is(this.maxX, old(bounds.maxX)) && Object.is(this.maxY, old(bounds.maxY))
      */
     public copyFrom(bounds: Bounds): this
     {

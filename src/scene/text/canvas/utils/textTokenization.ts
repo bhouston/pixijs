@@ -166,6 +166,7 @@ export function isBreakAfterChar(char: string): boolean
  * @param whiteSpace - The TextStyle property whiteSpace
  * @returns Should collapse
  * @internal
+ * @ensures notPre: result === (whiteSpace !== 'pre')
  */
 export function collapseSpaces(whiteSpace: TextStyleWhiteSpace): boolean
 {
@@ -177,6 +178,7 @@ export function collapseSpaces(whiteSpace: TextStyleWhiteSpace): boolean
  * @param whiteSpace - The white space
  * @returns should collapse
  * @internal
+ * @ensures onlyNormal: implies(whiteSpace === 'pre' || whiteSpace === 'pre-line', !result) && implies(whiteSpace === 'normal', result)
  */
 export function collapseNewlines(whiteSpace: TextStyleWhiteSpace): boolean
 {
