@@ -45,6 +45,8 @@ export default tseslint.config(
         rules: {
             'no-mixed-operators': 'off',
             'no-mixed-operators/no-mixed-operators': 1,
+            // A contract of RattleScript is one expression on one line
+            'max-len': [1, { code: 125, tabWidth: 4, ignorePattern: '^ *\\* @(requires|ensures|invariant) ' }],
 
             'jsdoc/multiline-blocks': [
                 1,
@@ -75,7 +77,8 @@ export default tseslint.config(
             'jsdoc/require-property-type': 1,
             'jsdoc/require-returns-description': 1,
             'jsdoc/require-hyphen-before-param-description': 1,
-            'jsdoc/valid-types': 1,
+            // Off: it reads @requires as the name of a module, but in a contract it is a condition
+            'jsdoc/valid-types': 0,
         },
     },
     {
