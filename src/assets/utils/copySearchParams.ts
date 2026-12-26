@@ -4,6 +4,8 @@
  * @param sourceUrl - the url container the search params we want to copy
  * @returns the url with the search params copied
  * @internal
+ * @ensures same: implies(!sourceUrl.includes('?'), result === targetUrl)
+ * @ensures added: result === targetUrl || result.startsWith(targetUrl + '?')
  */
 export const copySearchParams = (targetUrl: string, sourceUrl: string) =>
 {

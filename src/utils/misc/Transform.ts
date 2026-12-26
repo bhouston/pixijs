@@ -2,6 +2,7 @@ import { Matrix } from '../../maths/matrix/Matrix';
 import { ObservablePoint } from '../../maths/point/ObservablePoint';
 
 import type { Observer } from '../../maths/point/ObservablePoint';
+import type { float64 } from '@rattlescript/core';
 
 /**
  * Options for the {@link Transform} constructor.
@@ -113,31 +114,31 @@ export class Transform
     public skew: ObservablePoint;
 
     /** The rotation amount. */
-    protected _rotation: number;
+    protected _rotation: float64;
 
     /**
      * The X-coordinate value of the normalized local X axis,
      * the first column of the local transformation matrix without a scale.
      */
-    protected _cx: number;
+    protected _cx: float64;
 
     /**
      * The Y-coordinate value of the normalized local X axis,
      * the first column of the local transformation matrix without a scale.
      */
-    protected _sx: number;
+    protected _sx: float64;
 
     /**
      * The X-coordinate value of the normalized local Y axis,
      * the second column of the local transformation matrix without a scale.
      */
-    protected _cy: number;
+    protected _cy: float64;
 
     /**
      * The Y-coordinate value of the normalized local Y axis,
      * the second column of the local transformation matrix without a scale.
      */
-    protected _sy: number;
+    protected _sy: float64;
 
     protected dirty = true;
     protected observer: Observer<Transform>;
@@ -278,8 +279,9 @@ export class Transform
      * ```
      * @see {@link Transform#pivot} For rotation point
      * @see {@link Transform#skew} For skew effects
+     * @ensures Object.is(result, this._rotation)
      */
-    get rotation(): number
+    get rotation(): float64
     {
         return this._rotation;
     }

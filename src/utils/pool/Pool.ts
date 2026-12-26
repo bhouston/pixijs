@@ -1,3 +1,5 @@
+import type { float64, int, NonNegativeInteger } from '@rattlescript/core';
+
 /**
  * A generic class for managing a pool of items.
  * @template T The type of items in the pool. Must implement {@link PoolItem}.
@@ -10,15 +12,15 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
     /** @internal */
     public readonly _classType: PoolItemConstructor<T>;
     private readonly _pool: T[] = [];
-    private _count = 0;
-    private _index = 0;
+    private _count: NonNegativeInteger = 0;
+    private _index: NonNegativeInteger = 0;
 
     /**
      * Constructs a new Pool.
      * @param ClassType - The constructor of the items in the pool.
      * @param {number} [initialSize] - The initial size of the pool.
      */
-    constructor(ClassType: PoolItemConstructor<T>, initialSize?: number)
+    constructor(ClassType: PoolItemConstructor<T>, initialSize?: float64)
     {
         this._classType = ClassType;
 
@@ -81,8 +83,9 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
     /**
      * Gets the number of items in the pool.
      * @readonly
+     * @ensures Object.is(result, this._count)
      */
-    get totalSize(): number
+    get totalSize(): NonNegativeInteger
     {
         return this._count;
     }
@@ -90,8 +93,9 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
     /**
      * Gets the number of items in the pool that are free to use without needing to create more.
      * @readonly
+     * @ensures Object.is(result, this._index)
      */
-    get totalFree(): number
+    get totalFree(): NonNegativeInteger
     {
         return this._index;
     }
@@ -99,8 +103,9 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
     /**
      * Gets the number of items in the pool that are currently in use.
      * @readonly
+     * @ensures Object.is(result, this._count - this._index)
      */
-    get totalUsed(): number
+    get totalUsed(): int
     {
         return this._count - this._index;
     }
