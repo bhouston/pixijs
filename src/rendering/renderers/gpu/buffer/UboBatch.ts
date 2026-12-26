@@ -1,17 +1,19 @@
+import type { uint32 } from '@rattlescript/core';
 /** @internal */
 export class UboBatch
 {
     public data: Float32Array;
-    private readonly _minUniformOffsetAlignment: number = 256;
+    private readonly _minUniformOffsetAlignment: uint32 = 256;
 
-    public byteIndex = 0;
+    public byteIndex: uint32 = 0;
 
-    constructor({ minUniformOffsetAlignment }: {minUniformOffsetAlignment: number})
+    constructor({ minUniformOffsetAlignment }: {minUniformOffsetAlignment: uint32})
     {
         this._minUniformOffsetAlignment = minUniformOffsetAlignment;
         this.data = new Float32Array(65535);
     }
 
+    /** @ensures start: this.byteIndex === 0 */
     public clear(): void
     {
         this.byteIndex = 0;

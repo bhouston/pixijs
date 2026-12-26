@@ -5,6 +5,7 @@ import type { TEXTURE_FORMATS } from '../const';
  * @param format - The texture format to check.
  * @returns True for integer formats.
  * @internal
+ * @ensures integer: result === (format.endsWith('uint') || format.endsWith('sint'))
  */
 export function isIntegerFormat(format: TEXTURE_FORMATS): boolean
 {

@@ -3,6 +3,9 @@
  * @param isES300
  * @param isFragment
  * @internal
+ * @ensures same: implies(isES300, result === src)
+ * @ensures defines: implies(!isES300, result.includes('#ifdef GL_ES'))
+ * @ensures vertex: implies(!isES300 && !isFragment, result.includes(src))
  */
 export function addProgramDefines(src: string, isES300: boolean, isFragment?: boolean)
 {

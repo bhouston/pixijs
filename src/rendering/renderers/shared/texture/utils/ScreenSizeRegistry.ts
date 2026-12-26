@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 /**
  * Tracks the screen size of every live renderer.
  *
@@ -9,19 +10,22 @@
 export class ScreenSizeRegistry
 {
     /** the live screen sizes in physical pixels, keyed by renderer uid */
-    private readonly _screenSizes: Map<number, {pixelWidth: number, pixelHeight: number, resolution: number}>
+    private readonly _screenSizes: Map<float64, {pixelWidth: float64, pixelHeight: float64, resolution: float64}>
         = new Map();
     /** the unique registered screen widths in physical pixels, sorted ascending */
-    private _widths: number[] = [];
+    private _widths: float64[] = [];
     /** the unique registered screen heights in physical pixels, sorted ascending */
-    private _heights: number[] = [];
+    private _heights: float64[] = [];
     /** the unique registered screen widths over their resolution, sorted ascending */
-    private _logicalWidths: number[] = [];
+    private _logicalWidths: float64[] = [];
     /** the unique registered screen heights over their resolution, sorted ascending */
-    private _logicalHeights: number[] = [];
+    private _logicalHeights: float64[] = [];
 
-    /** The number of renderers with a registered screen. */
-    public get size(): number
+    /**
+     * The number of renderers with a registered screen.
+     * @ensures Object.is(result, this._screenSizes.size)
+     */
+    public get size(): float64
     {
         return this._screenSizes.size;
     }

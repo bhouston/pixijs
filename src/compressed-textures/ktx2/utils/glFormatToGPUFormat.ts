@@ -1,4 +1,5 @@
 import type { COMPRESSED_TEXTURE_FORMATS } from '../types';
+import type { uint32 } from '@rattlescript/core';
 
 const glFormatToGPUFormatMap: Record<number, COMPRESSED_TEXTURE_FORMATS> = {
     6408: 'rgba8unorm',
@@ -52,8 +53,10 @@ const glFormatToGPUFormatMap: Record<number, COMPRESSED_TEXTURE_FORMATS> = {
 /**
  * @param glInternalFormat
  * @internal
+ * @ensures r8: implies(glInternalFormat === 33321, result === 'r8unorm')
+ * @ensures depth: implies(glInternalFormat === 36012, result === 'depth32float')
  */
-export function glFormatToGPUFormat(glInternalFormat: number): COMPRESSED_TEXTURE_FORMATS
+export function glFormatToGPUFormat(glInternalFormat: uint32): COMPRESSED_TEXTURE_FORMATS
 {
     const format = glFormatToGPUFormatMap[glInternalFormat];
 
