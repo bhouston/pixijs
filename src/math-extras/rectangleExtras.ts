@@ -1,7 +1,7 @@
 import { Rectangle } from '../maths/shapes/Rectangle';
 
 /** @internal */
-export const rectangleExtraMixins: Partial<Rectangle> = {
+export const rectangleExtraMixins: Partial<Rectangle> & ThisType<Rectangle> = {
     containsRect(other: Rectangle): boolean
     {
         if (other.width <= 0 || other.height <= 0)
