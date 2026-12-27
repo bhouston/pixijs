@@ -174,7 +174,7 @@ export class Particle implements IParticle
      * @see {@link ParticleOptions} For all available options
      * @see {@link Particle} For the particle implementation
      */
-    public static defaultOptions: Partial<ParticleOptions> = {
+    public static defaultOptions: Required<Omit<ParticleOptions, 'texture'>> & Partial<Pick<ParticleOptions, 'texture'>> = {
         anchorX: 0,
         anchorY: 0,
         x: 0,
