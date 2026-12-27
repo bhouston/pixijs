@@ -2,7 +2,7 @@ import type { uint32 } from '@rattlescript/core';
 /** @internal */
 export class UboBatch
 {
-    public data: Float32Array;
+    public data: Float32Array | null;
     private readonly _minUniformOffsetAlignment: uint32 = 256;
 
     public byteIndex: uint32 = 0;
@@ -33,6 +33,7 @@ export class UboBatch
 
         newSize = Math.ceil(newSize / this._minUniformOffsetAlignment) * this._minUniformOffsetAlignment;
 
+        if (!this.data) throw new Error('UniformBufferBatch: the batch is destroyed');
         if (newSize > this.data.length * 4)
         {
             // TODO push a new buffer
@@ -47,10 +48,13 @@ export class UboBatch
     public addGroup(array: Float32Array): number
     {
         const offset = this.addEmptyGroup(array.length);
+        const { data } = this;
+
+        if (!data) throw new Error('UniformBufferBatch: the batch is destroyed');
 
         for (let i = 0; i < array.length; i++)
         {
-            this.data[(offset / 4) + i] = array[i];
+            data[(offset / 4) + i] = array[i];
         }
 
         return offset;
