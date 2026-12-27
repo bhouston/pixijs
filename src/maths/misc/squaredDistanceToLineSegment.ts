@@ -1,3 +1,4 @@
+import type { float64 } from '@rattlescript/core';
 /**
  * Calculates the squared distance from a point to a line segment defined by two endpoints.
  * @param x - x coordinate of the point
@@ -9,12 +10,14 @@
  * @returns The squared distance from the point to the line segment
  * @category maths
  * @internal
+ * @ensures square: result >= 0 || Number.isNaN(result)
+ * @ensures nan: implies(Number.isNaN(x) || Number.isNaN(y), Number.isNaN(result))
  */
 export function squaredDistanceToLineSegment(
-    x: number, y: number,
-    x1: number, y1: number,
-    x2: number, y2: number
-): number
+    x: float64, y: float64,
+    x1: float64, y1: float64,
+    x2: float64, y2: float64
+): float64
 {
     const a = x - x1;
     const b = y - y1;
