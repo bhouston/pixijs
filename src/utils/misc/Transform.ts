@@ -1,7 +1,6 @@
 import { Matrix } from '../../maths/matrix/Matrix';
 import { ObservablePoint } from '../../maths/point/ObservablePoint';
 
-import type { Observer } from '../../maths/point/ObservablePoint';
 import type { float64 } from '@rattlescript/core';
 
 /**
@@ -141,7 +140,7 @@ export class Transform
     protected _sy: float64;
 
     protected dirty = true;
-    protected observer: Observer<Transform>;
+    protected observer: TransformOptions['observer'];
 
     /**
      * @param options - Options for the transform.

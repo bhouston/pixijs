@@ -157,7 +157,7 @@ export class Bounds
      */
     public matrix = defaultMatrix;
 
-    private _rectangle: Rectangle;
+    private _rectangle: Rectangle | undefined;
 
     /**
      * Creates a new Bounds object.
