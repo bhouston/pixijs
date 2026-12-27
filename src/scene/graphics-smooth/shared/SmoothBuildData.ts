@@ -1,4 +1,4 @@
-import type { float64, uint32 } from '@rattlescript/core';
+import type { float64 } from '@rattlescript/core';
 /**
  * Intermediate build data for smooth graphics geometry generation.
  * Accumulates vertex positions and joint type information during shape building.
@@ -12,9 +12,9 @@ export class SmoothBuildData
     /** Joint type for each vertex (JOINT_TYPE enum values, possibly OR'd with cap flags) */
     public joints: float64[] = [];
     /** Total vertex count after segment packing */
-    public vertexSize: uint32 = 0;
+    public vertexSize: float64 = 0;
     /** Total index count after segment packing */
-    public indexSize: uint32 = 0;
+    public indexSize: float64 = 0;
 
     /**
      * @ensures empty: this.verts.length === 0 && this.joints.length === 0

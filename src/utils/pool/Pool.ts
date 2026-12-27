@@ -1,4 +1,4 @@
-import type { float64, int, NonNegativeInteger } from '@rattlescript/core';
+import type { float64 } from '@rattlescript/core';
 
 /**
  * A generic class for managing a pool of items.
@@ -12,8 +12,8 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
     /** @internal */
     public readonly _classType: PoolItemConstructor<T>;
     private readonly _pool: T[] = [];
-    private _count: NonNegativeInteger = 0;
-    private _index: NonNegativeInteger = 0;
+    private _count: float64 = 0;
+    private _index: float64 = 0;
 
     /**
      * Constructs a new Pool.
@@ -85,7 +85,7 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
      * @readonly
      * @ensures Object.is(result, this._count)
      */
-    get totalSize(): NonNegativeInteger
+    get totalSize(): float64
     {
         return this._count;
     }
@@ -95,7 +95,7 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
      * @readonly
      * @ensures Object.is(result, this._index)
      */
-    get totalFree(): NonNegativeInteger
+    get totalFree(): float64
     {
         return this._index;
     }
@@ -105,7 +105,7 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
      * @readonly
      * @ensures Object.is(result, this._count - this._index)
      */
-    get totalUsed(): int
+    get totalUsed(): float64
     {
         return this._count - this._index;
     }
