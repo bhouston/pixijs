@@ -117,7 +117,7 @@ export class Pool<T extends PoolItem, I = Parameters<NonNullable<T['init']>>[0]>
         {
             for (let i = 0; i < this._index; i++)
             {
-                this._pool[i].destroy();
+                this._pool[i].destroy?.();
             }
         }
         this._pool.length = 0;
