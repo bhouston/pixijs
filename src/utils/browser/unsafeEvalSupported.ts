@@ -1,3 +1,5 @@
+import { compileFunction } from '@pixi/compile-function';
+
 // Cache the result to prevent running this over and over
 let unsafeEval: boolean;
 
@@ -16,9 +18,7 @@ export function unsafeEvalSupported(): boolean
 
     try
     {
-        /* eslint-disable no-new-func */
-        const func = new Function('param1', 'param2', 'param3', 'return param1[param2] === param3;');
-        /* eslint-enable no-new-func */
+        const func = compileFunction('param1', 'param2', 'param3', 'return param1[param2] === param3;');
 
         unsafeEval = func({ a: 'b' }, 'a', 'b') === true;
     }

@@ -1,3 +1,4 @@
+import { compileFunction } from '@pixi/compile-function';
 import {
     getAttributeInfoFromFormat
 } from '../../../../rendering/renderers/shared/geometry/utils/getAttributeInfoFromFormat';
@@ -71,6 +72,5 @@ function generateUpdateFunction(
 
     const functionSource = funcFragments.join('\n');
 
-    // eslint-disable-next-line no-new-func
-    return new Function('ps', 'f32v', 'u32v', functionSource) as ParticleUpdateFunction;
+    return compileFunction('ps', 'f32v', 'u32v', functionSource) as ParticleUpdateFunction;
 }

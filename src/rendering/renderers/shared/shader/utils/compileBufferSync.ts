@@ -1,3 +1,4 @@
+import { compileFunction } from '@pixi/compile-function';
 import { uniformParsers } from './uniformParsers';
 
 import type { UboElement, UNIFORM_TYPES_SINGLE, UniformsSyncCallback } from '../types';
@@ -94,8 +95,7 @@ export function compileBufferSync(
 
     const fragmentSrc = funcFragments.join('\n');
 
-    // eslint-disable-next-line no-new-func
-    return new Function(
+    return compileFunction(
         'uv',
         'data',
         'dataInt32',

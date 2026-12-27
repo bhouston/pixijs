@@ -14,6 +14,7 @@
     "url": "https://opencollective.com/pixijs"
   },
   "workspaces": [
+    "internal/compile-function",
     "examples",
     "playground"
   ],
@@ -72,6 +73,7 @@
   "devDependencies": {
     "@babel/core": "7.28.6",
     "@babel/plugin-transform-modules-commonjs": "^7.28.6",
+    "@pixi/compile-function": "0.0.0",
     "@pixi/eslint-config": "^6.0.0",
     "@pixi/jest-electron": "^26.1.0",
     "@pixi/webworker-plugins": "^1.0.1",

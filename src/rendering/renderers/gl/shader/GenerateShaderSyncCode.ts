@@ -1,3 +1,4 @@
+import { compileFunction } from '@pixi/compile-function';
 import { BufferResource } from '../../shared/buffer/BufferResource';
 import { UniformGroup } from '../../shared/shader/UniformGroup';
 import { TextureSource } from '../../shared/texture/sources/TextureSource';
@@ -115,6 +116,5 @@ export function generateShaderSyncCode(shader: Shader, shaderSystem: GlShaderSys
 
     const functionSource = [...headerFragments, ...funcFragments].join('\n');
 
-    // eslint-disable-next-line no-new-func
-    return new Function('r', 's', 'sD', functionSource) as ShaderSyncFunction;
+    return compileFunction('r', 's', 'sD', functionSource) as ShaderSyncFunction;
 }

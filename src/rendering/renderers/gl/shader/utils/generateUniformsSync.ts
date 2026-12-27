@@ -4,6 +4,7 @@
 // ud = uniformData
 // uv = uniformValue
 
+import { compileFunction } from '@pixi/compile-function';
 import { BufferResource } from '../../../shared/buffer/BufferResource';
 import { UniformGroup } from '../../../shared/shader/UniformGroup';
 import { uniformParsers } from '../../../shared/shader/utils/uniformParsers';
@@ -93,6 +94,5 @@ export function generateUniformsSync(group: UniformGroup, uniformData: Record<st
      * no matter which group is being used
      *
      */
-    // eslint-disable-next-line no-new-func
-    return new Function('ud', 'uv', 'renderer', 'syncData', funcFragments.join('\n')) as UniformsSyncCallback;
+    return compileFunction('ud', 'uv', 'renderer', 'syncData', funcFragments.join('\n')) as UniformsSyncCallback;
 }
