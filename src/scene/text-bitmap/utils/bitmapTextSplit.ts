@@ -65,7 +65,7 @@ export function bitmapTextSplit(
 
             if (existingChars.length > 0)
             {
-                charInstance = existingChars.shift();
+                charInstance = existingChars.shift()!;
                 charInstance.text = char;
                 charInstance.style = textStyle;
                 charInstance.label = `char-${char}`;
