@@ -84,6 +84,11 @@ export function bakeOverridesIntoSource(source: string, overrides: Record<string
 //
 // geometryLayout = n;   // bits 16+    // interned vertex layouts
 // shaderKey = 65,536;   // bits 0-15   // value 0-65,535
+/**
+ * @param geometryLayout - Interned vertex layout identifier.
+ * @param shaderKey - Shader identifier in bits 0 through 15.
+ * @ensures Object.is(result, geometryLayout * 65536 + shaderKey)
+ */
 function getGeometryShaderKey(geometryLayout: number, shaderKey: number): number
 {
     return (geometryLayout * 65536) + shaderKey;
@@ -93,6 +98,14 @@ function getGeometryShaderKey(geometryLayout: number, shaderKey: number): number
 // state = 64;           // bits 8-13   // value 0-63
 // blendMode = 32;       // bits 3-7    // value 0-31
 // topology = 8;         // bits 0-2    // value 0-7
+/**
+ * @param state - Render state in bits 8 through 13.
+ * @param blendMode - Blend mode in bits 3 through 7.
+ * @param topology - Primitive topology in bits 0 through 2.
+ * @param overrideId - Override identifier in bits 14 through 28.
+ * @ensures topology: implies(state === 0 && blendMode === 0 && overrideId === 0 && topology >= 0, result === topology)
+ * @ensures packed: implies(state === 63 && blendMode === 31 && topology === 7 && overrideId === 32767, result === 536870911)
+ */
 function getDrawStateKey(state: number, blendMode: number, topology: number, overrideId: number): number
 {
     return (overrideId * 16384) + (state << 8) + (blendMode << 3) + topology;

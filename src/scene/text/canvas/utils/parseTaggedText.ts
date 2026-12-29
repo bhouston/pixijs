@@ -30,6 +30,7 @@ export function hasTagStyles(style: TextStyle): boolean
  * @param text - The text to check
  * @returns True if text contains '<' character
  * @internal
+ * @ensures result === (text.indexOf('<') !== -1)
  */
 export function hasTagMarkup(text: string): boolean
 {

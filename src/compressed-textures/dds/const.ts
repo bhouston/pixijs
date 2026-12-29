@@ -177,6 +177,12 @@ export enum D3D10_RESOURCE_DIMENSION
     DDS_DIMENSION_TEXTURE3D = 6
 }
 
+/**
+ * @param value - the four characters of the code
+ * @requires value.length >= 4
+ * @ensures whole: Number.isInteger(result)
+ * @ensures low: implies(value.charCodeAt(1) === 0 && value.charCodeAt(2) === 0 && value.charCodeAt(3) === 0, result === value.charCodeAt(0))
+ */
 function fourCCToInt32(value: string)
 {
     return value.charCodeAt(0)

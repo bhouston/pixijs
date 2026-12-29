@@ -11,6 +11,10 @@ import type { Container } from '../Container';
  * @returns The color in RGB format (0xRRGGBB).
  * @category utils
  * @internal
+ * @ensures range: 0 <= result && result <= 0xFFFFFF
+ * @ensures red: implies(color === 0x0000FF, result === 0xFF0000)
+ * @ensures green: implies(color === 0x00FF00, result === 0x00FF00)
+ * @ensures blue: implies(color === 0xFF0000, result === 0x0000FF)
  */
 export function bgr2rgb(color: number): number
 {
