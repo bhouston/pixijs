@@ -78,7 +78,7 @@
     "@pixi/eslint-config": "^6.0.0",
     "@pixi/jest-electron": "^26.1.0",
     "@pixi/webworker-plugins": "^1.0.1",
-    "@verifyscript/core": "0.0.19",
+    "@verifyscript/core": "0.0.20",
     "@rollup/plugin-alias": "^6.0.0",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-json": "^6.1.0",
@@ -130,7 +130,7 @@
     "typedoc-plugin-no-inherit": "^1.6.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.67.0",
-    "verifyscript": "0.0.19"
+    "verifyscript": "0.0.20"
   },
   "bundles": [
     {
