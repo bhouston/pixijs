@@ -18,6 +18,9 @@ import type { PointData } from '../maths/point/PointData';
  * otherwise `false`.
  * @category maths
  * @advanced
+ * @ensures same: implies(a === b, result)
+ * @ensures far: implies(a !== b && Math.abs(a - b) >= epsilon, !result)
+ * @ensures near: implies(Math.abs(a - b) < epsilon, result)
  */
 export function floatEqual(a: number, b: number, epsilon: number = Number.EPSILON): boolean
 {
