@@ -7,6 +7,9 @@ import type { StructsAndGroups } from './extractStructAndGroups';
  * Maps a WGSL texture declaration's texel type to the bind group layout sample type
  * @param type - The WGSL binding type, e.g. `texture_2d<u32>`.
  * @returns The matching bind group layout sample type.
+ * @ensures uint: implies(type.endsWith('<u32>'), result === 'uint')
+ * @ensures sint: implies(type.endsWith('<i32>'), result === 'sint')
+ * @ensures float: implies(!type.endsWith('<u32>') && !type.endsWith('<i32>'), result === 'float')
  */
 function getTextureSampleType(type: string): GPUTextureSampleType
 {

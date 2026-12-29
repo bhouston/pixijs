@@ -126,6 +126,13 @@ export function buildSVGPath(path: GraphicsPath, precision = 2, flatten = false)
     return parts.join('');
 }
 
+/**
+ * @param startAngle - in radians
+ * @param endAngle - in radians
+ * @param ccw - whether the arc runs counterclockwise
+ * @ensures none: implies(startAngle === endAngle, !result)
+ * @ensures clockwise: implies(!ccw && endAngle - startAngle >= Math.PI * 2, result)
+ */
 function isFullCircle(startAngle: number, endAngle: number, ccw: boolean): boolean
 {
     let sweep = endAngle - startAngle;
