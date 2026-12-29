@@ -8,6 +8,12 @@ function assertPath(path: string)
     }
 }
 
+/**
+ * @param url - the address to cut
+ * @ensures query: !result.includes('?')
+ * @ensures hash: !result.includes('#')
+ * @ensures same: implies(!url.includes('?') && !url.includes('#'), result === url)
+ */
 function removeUrlParams(url: string): string
 {
     const re = url.split('?')[0];
