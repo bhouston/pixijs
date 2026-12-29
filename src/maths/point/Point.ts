@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import type { PointData } from './PointData';
 import type { PointLike } from './PointLike';
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 // eslint-disable-next-line max-len
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type, requireExport/require-export-jsdoc, requireMemberAPI/require-member-api-doc

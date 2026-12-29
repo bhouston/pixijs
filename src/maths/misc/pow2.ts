@@ -1,4 +1,4 @@
-import type { int, uint32 } from '@rattlescript/core';
+import type { int, uint32 } from '@verifyscript/core';
 
 // Taken from the bit-twiddle package
 

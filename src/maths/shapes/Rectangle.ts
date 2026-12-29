@@ -5,7 +5,7 @@ import type { Bounds } from '../../scene/container/bounds/Bounds';
 import type { Matrix } from '../matrix/Matrix';
 import type { SHAPE_PRIMITIVE } from '../misc/const';
 import type { ShapePrimitive } from './ShapePrimitive';
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 const tempPoints = [new Point(), new Point(), new Point(), new Point()];
 

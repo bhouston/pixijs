@@ -1,7 +1,7 @@
 import { Matrix } from '../../maths/matrix/Matrix';
 import { ObservablePoint } from '../../maths/point/ObservablePoint';
 
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 /**
  * Options for the {@link Transform} constructor.

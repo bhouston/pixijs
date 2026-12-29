@@ -1,7 +1,7 @@
 import { Rectangle } from './Rectangle';
 
 import type { ShapePrimitive } from './ShapePrimitive';
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 /**
  * The Ellipse object is used to help draw graphics and can also be used to specify a hit area for containers.

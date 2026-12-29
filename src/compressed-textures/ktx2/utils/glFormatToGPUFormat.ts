@@ -1,5 +1,5 @@
 import type { COMPRESSED_TEXTURE_FORMATS } from '../types';
-import type { uint32 } from '@rattlescript/core';
+import type { uint32 } from '@verifyscript/core';
 
 const glFormatToGPUFormatMap: Record<number, COMPRESSED_TEXTURE_FORMATS> = {
     6408: 'rgba8unorm',

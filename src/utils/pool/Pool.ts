@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 /**
  * A generic class for managing a pool of items.

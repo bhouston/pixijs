@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 /**
  * Calculates the squared distance from a point to a line segment defined by two endpoints.
  * @param x - x coordinate of the point

@@ -2,7 +2,7 @@ import { type SHAPE_PRIMITIVE } from '../misc/const';
 import { Rectangle } from './Rectangle';
 
 import type { ShapePrimitive } from './ShapePrimitive';
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 const isCornerWithinStroke = (
     pX: number,

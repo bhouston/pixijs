@@ -1,4 +1,4 @@
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 /**
  * Intermediate build data for smooth graphics geometry generation.
  * Accumulates vertex positions and joint type information during shape building.

@@ -1,5 +1,5 @@
 import type { TEXTURE_FORMATS } from '../../rendering/renderers/shared/texture/const';
-import type { int, uint32 } from '@rattlescript/core';
+import type { int, uint32 } from '@verifyscript/core';
 
 /** @internal */
 export type LIBKTXModuleCreator = (config: {

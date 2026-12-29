@@ -45,7 +45,7 @@ export default tseslint.config(
         rules: {
             'no-mixed-operators': 'off',
             'no-mixed-operators/no-mixed-operators': 1,
-            // A contract of RattleScript is one expression on one line
+            // A contract of VerifyScript is one expression on one line
             'max-len': [1, { code: 125, tabWidth: 4, ignorePattern: '^ *\\* @(requires|ensures|invariant) ' }],
 
             'jsdoc/multiline-blocks': [

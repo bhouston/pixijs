@@ -1,5 +1,5 @@
 import type { COMPRESSED_TEXTURE_FORMATS } from '../types';
-import type { uint32 } from '@rattlescript/core';
+import type { uint32 } from '@verifyscript/core';
 
 const vkFormatToGPUFormatMap: Record<number, COMPRESSED_TEXTURE_FORMATS> = {
     23: 'rgb8unorm', // VK_FORMAT_R8G8B8_UNORM

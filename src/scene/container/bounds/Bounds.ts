@@ -1,7 +1,7 @@
 import { Matrix } from '../../../maths/matrix/Matrix';
 import { Rectangle } from '../../../maths/shapes/Rectangle';
 
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 /**
  * A simple axis-aligned bounding box (AABB) data structure used to define rectangular boundaries.

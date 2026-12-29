@@ -3,7 +3,7 @@ import { PI_2 } from '../misc/const';
 import { Point } from '../point/Point';
 
 import type { PointData } from '../point/PointData';
-import type { float64 } from '@rattlescript/core';
+import type { float64 } from '@verifyscript/core';
 
 /**
  * The data structure that contains the position, scale, pivot, skew and rotation of an object.

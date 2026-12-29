@@ -1,4 +1,4 @@
-import type { float64, uint32 } from '@rattlescript/core';
+import type { float64, uint32 } from '@verifyscript/core';
 /** @internal */
 export class UboBatch
 {
