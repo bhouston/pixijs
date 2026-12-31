@@ -54,7 +54,7 @@
     "test:lint": "node ./scripts/test.mts lint",
     "lint": "node ./scripts/test.mts lint --fix",
     "release": "node ./scripts/release.mts",
-    "verify": "vsc -p .configs/tsconfig.build.json"
+    "verify": "vsc"
   },
   "lint-staged": {
     "!(src/**/index).{ts,js,mjs}": "eslint --cache --max-warnings 0 --fix"
@@ -78,7 +78,6 @@
     "@pixi/eslint-config": "^6.0.0",
     "@pixi/jest-electron": "^26.1.0",
     "@pixi/webworker-plugins": "^1.0.1",
-    "@verifyscript/core": "0.0.21",
     "@rollup/plugin-alias": "^6.0.0",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@rollup/plugin-json": "^6.1.0",
@@ -89,6 +88,7 @@
     "@types/pixelmatch": "^5.2.6",
     "@types/pngjs": "^6.0.5",
     "@types/semver": "^7.7.1",
+    "@verifyscript/core": "0.0.24",
     "babel-jest": "^26.0.0",
     "copyfiles": "^2.4.1",
     "dts-bundle-generator": "^9.5.1",
@@ -130,7 +130,7 @@
     "typedoc-plugin-no-inherit": "^1.6.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.67.0",
-    "verifyscript": "0.0.21"
+    "verifyscript": "0.0.24"
   },
   "bundles": [
     {
