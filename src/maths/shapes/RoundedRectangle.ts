@@ -4,6 +4,10 @@ import { Rectangle } from './Rectangle';
 import type { ShapePrimitive } from './ShapePrimitive';
 import type { float64 } from '@verifyscript/core';
 
+/**
+ * @requires Number.isFinite(pX) && Number.isFinite(pY) && Number.isFinite(cornerX) && Number.isFinite(cornerY)
+ * @ensures result === (Math.sqrt((pX - cornerX) * (pX - cornerX) + (pY - cornerY) * (pY - cornerY)) >= radius - strokeWidthInner && Math.sqrt((pX - cornerX) * (pX - cornerX) + (pY - cornerY) * (pY - cornerY)) <= radius + strokeWidthOuter)
+ */
 const isCornerWithinStroke = (
     pX: number,
     pY: number,

@@ -8,6 +8,7 @@ import { CanvasTextMetrics } from '../canvas/CanvasTextMetrics';
 import { type TextStyleRun } from '../canvas/utils/parseTaggedText';
 import { Text } from '../Text';
 import { type TextStyle } from '../TextStyle';
+import { isNewlineCharacter } from './isNewlineCharacter';
 
 interface GroupedSegment
 {
@@ -27,11 +28,6 @@ function getAlignmentOffset(alignment: string, lineWidth: number, largestLine: n
         default:
             return 0;
     }
-}
-
-function isNewlineCharacter(char: string): boolean
-{
-    return char === '\r' || char === '\n' || char === '\r\n';
 }
 
 const whitespaceRegex = /^\s*$/;

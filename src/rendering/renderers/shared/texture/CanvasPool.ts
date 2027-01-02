@@ -25,6 +25,10 @@ export interface CanvasAndContext
     context: ICanvasRenderingContext2D;
 }
 
+/**
+ * @ensures result === (width << 17) + (height << 2)
+ * @ensures implies(width === 0 && height === 0, result === 0)
+ */
 function bucketKey(width: number, height: number): number
 {
     return (width << 17) + (height << 2);
