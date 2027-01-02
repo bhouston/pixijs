@@ -88,7 +88,7 @@
     "@types/pixelmatch": "^5.2.6",
     "@types/pngjs": "^6.0.5",
     "@types/semver": "^7.7.1",
-    "@verifyscript/core": "0.0.24",
+    "@verifyscript/core": "0.0.26",
     "babel-jest": "^26.0.0",
     "copyfiles": "^2.4.1",
     "dts-bundle-generator": "^9.5.1",
@@ -130,7 +130,7 @@
     "typedoc-plugin-no-inherit": "^1.6.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.67.0",
-    "verifyscript": "0.0.24"
+    "verifyscript": "0.0.26"
   },
   "bundles": [
     {
